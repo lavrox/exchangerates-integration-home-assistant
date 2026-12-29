@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "exchangerates.dev",
+        "description": "Enter your exchangerates.dev API key. You can get a free key at {signup}.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key from your exchangerates.dev dashboard. It is sent in a request header and stored in Home Assistant."
+        }
+      },
+      "currencies": {
+        "title": "Currencies",
+        "description": "Pick the base currency and the currencies to show. One sensor is created for each currency you pick, and all of them come from a single request each time the rates are refreshed.",
+        "data": {
+          "base": "Base currency",
+          "quotes": "Currencies to show",
+          "rate_type": "Kind of rate",
+          "update_interval": "Refresh every"
+        },
+        "data_description": {
+          "base": "Each sensor shows how much of its currency one unit of this currency buys.",
+          "quotes": "You can change this later in the integration's options.",
+          "rate_type": "Daily rates cover every active currency code. Live rates are updated every second and run 5 seconds behind the market, but cover fewer currencies; a currency without a live rate shows as unavailable.",
+          "update_interval": "Minutes between requests to exchangerates.dev. Every refresh is one request counted against your key's allowance, however many currencies are shown (5 to 1440)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "API key no longer works",
+        "description": "exchangerates.dev refused the saved API key. Enter a new key (sign up or log in at {signup}).",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach exchangerates.dev. Check your connection and try again.",
+      "invalid_auth": "exchangerates.dev did not accept this API key.",
+      "no_quotes": "Pick at least one currency to show.",
+      "unknown": "Unexpected error. See the Home Assistant log for details.",
+      "access_denied": "exchangerates.dev says this account may not do that. Check your account at exchangerates.dev.",
+      "rate_limited": "This key has reached its request limit for now. Try again later."
+    },
+    "abort": {
+      "already_configured": "A set-up for this base currency already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "exchangerates.dev options",
+        "data": {
+          "quotes": "Currencies to show",
+          "rate_type": "Kind of rate",
+          "update_interval": "Refresh every"
+        },
+        "data_description": {
+          "quotes": "One sensor per currency. A currency you remove here has its sensor deleted.",
+          "rate_type": "Daily rates cover every active currency code. Live rates cover fewer currencies; a currency without a live rate shows as unavailable.",
+          "update_interval": "Minutes between requests to exchangerates.dev (5 to 1440). Each refresh is one request."
+        }
+      }
+    },
+    "error": {
+      "no_quotes": "Pick at least one currency to show."
+    },
+    "abort": {
+      "cannot_connect": "Could not reach exchangerates.dev to load the currency list.",
+      "invalid_auth": "exchangerates.dev no longer accepts the saved API key.",
+      "access_denied": "exchangerates.dev says this account may not do that.",
+      "rate_limited": "This key has reached its request limit for now. Try again later."
+    }
+  },
+  "selector": {
+    "rate_type": {
+      "options": {
+        "daily": "Daily rate",
+        "live": "Live rate"
+      }
+    }
+  }
+}
