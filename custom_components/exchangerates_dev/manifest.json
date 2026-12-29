@@ -1,0 +1,12 @@
+{
+  "domain": "exchangerates_dev",
+  "name": "exchangerates.dev",
+  "codeowners": ["@lavrox"],
+  "config_flow": true,
+  "documentation": "https://github.com/lavrox/exchangerates-integration-home-assistant#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/lavrox/exchangerates-integration-home-assistant/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
