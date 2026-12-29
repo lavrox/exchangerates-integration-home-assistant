@@ -68,6 +68,7 @@ If exchangerates.dev cannot be reached, the sensors show as unavailable and reco
 
 ```
 pip install pytest-homeassistant-custom-component ruff
+pip install habluetooth -c "$(python -c 'import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / "package_constraints.txt")')"
 ruff check . && ruff format --check .
 pytest -q
 ```
