@@ -25,9 +25,7 @@ Rates are indicative mid-market rates, not quotes for trading or settlement.
 
 You need Home Assistant 2026.10 or newer.
 
-1. In HACS, open the three-dot menu, choose **Custom repositories**, add
-   `https://github.com/lavrox/exchangerates-integration-home-assistant` with the category **Integration**,
-   then download **exchangerates.dev**.
+1. In HACS, search for **exchangerates.dev**, open it and choose **Download**.
 2. Restart Home Assistant.
 3. Go to **Settings > Devices & services > Add integration**, search for **exchangerates.dev**, and follow the steps.
 
